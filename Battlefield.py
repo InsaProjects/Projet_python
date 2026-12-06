@@ -30,7 +30,7 @@ class Battlefield :
         return [u for u in self.unites if u.team == team and u.is_alive]
 
 #méthode interne: utiliser position_libre()
-       def est_dans_limites(self, x, y, radius = 0) -> bool: # Vérifie si l'unité est dans les limites de la map (0 à 120, comme map.py)
+    def est_dans_limites(self, x, y, radius = 0) -> bool: # Vérifie si l'unité est dans les limites de la map (0 à 120, comme map.py)
         return (radius <= x <= self.largeur - radius
                 and radius <= y <= self.hauteur - radius)
 
