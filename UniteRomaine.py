@@ -43,14 +43,15 @@ class Legionnaire(Unite):
             y=y,
             hp=75,
             max_hp=75,
-            attack=18,
+            attack=16,
             attack_type="melee",
             reload_time=2.0,
             melee_armor=6,
             piercing_armor=6,
             range=0,
             speed=1.06,
-            radius=0.4,
+            radius=0.20,
+            attack_duration=1.26,
         )
         self.mur_de_boucliers_actif = False
 
