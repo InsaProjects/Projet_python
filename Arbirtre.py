@@ -75,6 +75,12 @@ class Arbirtre:
 
     def verifier_victoire(self):
         """Détermine le vainqueur et le match nul."""
+        romains_vivants = self.battlefield.get_units_by_team("romain")
+        parthes_vivants = self.battlefield.get_units_by_team("parthe")
+        if not parthes_vivants:
+            return "Romains"
+        if not romains_vivants:
+            return "Parthes"
         return None
 
     

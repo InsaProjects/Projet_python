@@ -1,37 +1,5 @@
-import random
+
 from Unite import Unite
-
-'''class UniteRomaine(Unite):
-
-    def __init__(
-        self,
-        x: float,
-        y: float,
-        vie: int,
-        degat: int,
-        type_degat: str,
-        reload: float,
-        melee_armor: int,
-        piercing_armor: int,
-        portee: int,
-        speed: float,
-        taille: float,
-    ):
-        super().__init__(
-            x,
-            y,
-            vie,
-            degat,
-            type_degat,
-            reload,
-            melee_armor,
-            piercing_armor,
-            portee,
-            speed,
-            taille,
-        )
-    '''  # Nouvelle version de l'init selon les nouveaux paramètres de Unite
-
 
 class Legionnaire(Unite):
 

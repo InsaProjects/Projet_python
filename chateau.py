@@ -14,7 +14,7 @@ class Chateau:
         self.y = y
         self.hp = hp
         self.max_hp = max_hp
-        self.attack, attack
+        self.attack = attack
         self.attack_type = attack_type
         self.reload_time = reload_time
         self.range = range
