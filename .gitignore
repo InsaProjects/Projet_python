@@ -1,0 +1,9 @@
+# Cache Python (attention aux doubles underscores)
+__pycache__/
+*.py[cod]
+
+# Environnement virtuel
+.venv/
+
+# Configuration PyCharm / JetBrains
+.idea/
