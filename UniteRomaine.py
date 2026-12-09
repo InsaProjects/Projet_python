@@ -1,4 +1,4 @@
-
+from random import random
 from Unite import Unite
 
 class Legionnaire(Unite):
@@ -98,3 +98,12 @@ class Trebuchet(Unite):
 
     def peut_attaquer(self, cible) -> bool:
         return self.est_depaquete and not self.en_transition() and super().peut_attaquer(cible)
+
+
+    def appliquer_attaque(self, cible):
+        est_batiment = getattr(cible, "est_batiment", False)
+        precision = self.precision_chateau if est_batiment else self.precision_unites
+        if random() >= precision:
+            return  # tir raté
+        bonus = self.bonus_batiments if est_batiment else 0
+        cible.take_damage(self.attack, self.attack_type_en_cours, bonus)

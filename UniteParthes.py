@@ -21,7 +21,7 @@ class UniteCataphract(Unite):
         )
         self.trample_damage_zone = 0.5
 
-    def trample_attack(self, cibles_alentour: list):
+    """def trample_attack(self, cibles_alentour: list):
         if not self.is_alive or self.cooldown > 0:
             return 0
         nb_touches = 0
@@ -38,7 +38,18 @@ class UniteCataphract(Unite):
 
         if nb_touches > 0:
             self.cooldown = self.reload_time
-        return nb_touches
+        return nb_touches"""
+
+    
+    def appliquer_attaque(self, cible):  # appelée à la FIN de l'animation (Unite.finir_attaque)
+        cible.take_damage(self.attack, "melee")
+        if self.battlefield is None:
+            return
+        for u in self.battlefield.get_alive_units():  # trample : tout ennemi à <= 0.75 du centre
+            if u is cible or u.team == self.team or getattr(u, "est_batiment", False):
+                continue
+            if self.distance(u) <= self.radius + self.trample_damage_zone:
+                u.take_damage(self.attack, "melee")
 
 
 class UniteArchers(Unite):

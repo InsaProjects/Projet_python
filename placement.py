@@ -1,6 +1,7 @@
 from math import hypot
 from UniteRomaine import Legionnaire, Trebuchet
 from UniteParthes import UniteCataphract, UniteArchers
+from chateau import Chateau
 
 # Coins de la carte en vue iso (cf. convertisseur_iso de map.py : W = petit x, grand y)
 COINS = {"W": (12, 108), "E": (108, 12), "N": (12, 12), "S": (108, 108)}
@@ -45,3 +46,9 @@ def placer_armees(battlefield, n_legionnaires, n_trebuchets, n_cataphracts, n_ar
     px, py = cx - 15 * vx, cy - 15 * vy
     uid = placer_en_grille(battlefield, UniteCataphract, n_cataphracts, px + 4 * vy, py - 4 * vx, 1.0, uid)
     uid = placer_en_grille(battlefield, UniteArchers, n_archers, px - 4 * vy, py + 4 * vx, 1.0, uid)
+
+def creer_carrhae(battlefield, n_legionnaires=60, n_trebuchets=3, n_cataphracts=20, n_archers=20, roman_start_position="W"):
+    placer_armees(battlefield, n_legionnaires, n_trebuchets, n_cataphracts, n_archers, roman_start_position)
+    uid = max(u.uid for u in battlefield.unites) + 1
+    battlefield.castle = Chateau(uid, *battlefield.centre)
+    battlefield.ajouter_unite(battlefield.castle)

@@ -1,7 +1,6 @@
-import UniteParthes
-import UniteRomaine
-from Unite import Unite
-from Battlefield import Battlefield
+from UniteRomaine import Legionnaire, Trebuchet, mettre_a_jour_shield_wall
+
+DUREE_MAX = 600
 
 class Arbirtre:
     def __init__(self,battlefield, ia_romaine, ia_parthe):
@@ -11,6 +10,8 @@ class Arbirtre:
         self.tour = 0
         self.temps = 0
         self.resultat = None
+        self.nb_trebuchets_depart = sum(isinstance(u, Trebuchet) for u in battlefield.unites)
+
 
 
     def update(self, dt): # Méthode principale: fait un tour du jeu et renvoie la cond de victoire self.resultat
@@ -28,6 +29,9 @@ class Arbirtre:
             ordres_p = self.ia_parthe.decider(self.battlefield.get_alive_units())
             self.executer_ordres(ordres_p, "parthe")
 
+        self.tir_automatique_chateau()
+
+
         #Processus de update et deplacement des unites
         for u in self.battlefield.get_alive_units():
             deplacement = u.update(dt)
@@ -40,21 +44,25 @@ class Arbirtre:
                     u.x, u.y = u.destination
                     u.destination = None
 
-
+        mettre_a_jour_shield_wall([u for u in self.battlefield.get_alive_units() if isinstance(u, Legionnaire)])
         self.tour += 1 #Compte le nb de tours complets
-
         self.resultat = self.verifier_victoire()
         return self.resultat
 
-        
+
+    def tir_automatique_chateau(self):  # le château tire seul sur l'ennemi le plus proche à portée
+            chateau = self.battlefield.castle
+            if chateau is None or not chateau.is_alive or chateau.is_attacking:
+                return
+            cibles = [u for u in self.battlefield.get_units_by_team("romain") if chateau.peut_attaquer(u)]
+            if cibles:
+                chateau.attaquer(min(cibles, key=chateau.distance_bord))
+
 
     def executer_ordres(self, ordres: list, team): # éxecute la liste d'ordre de l'ia [{}, {}]
         for ordre in ordres:
             unite = self.battlefield.get_unite(ordre.get("unit_id"))
-            if unite is None or not unite.is_alive:
-                continue
-
-            if unite.team != team:
+            if unite is None or not unite.is_alive or unite.team != team:
                 continue
 
             type_ordre = ordre.get("type")
@@ -65,7 +73,15 @@ class Arbirtre:
                     continue
                 x, y = destination
                 if self.battlefield.est_dans_limites(x, y, unite.radius):
+                    if isinstance(unite, Trebuchet) and unite.est_depaquete:
+                        unite.replier()  # un trébuchet doit se replier pour bouger
                     unite.destination = (x, y)
+
+            elif type_ordre == "stop":
+                unite.destination = None
+
+            elif type_ordre == "deploy" and isinstance(unite, Trebuchet):
+                unite.deplier()
 
             elif type_ordre == "attack":
                 cible = self.battlefield.get_unite(ordre.get("target_id"))
@@ -75,20 +91,12 @@ class Arbirtre:
 
     def verifier_victoire(self):
         """Détermine le vainqueur et le match nul."""
-        romains_vivants = self.battlefield.get_units_by_team("romain")
-        parthes_vivants = self.battlefield.get_units_by_team("parthe")
-        if not parthes_vivants:
-            return "Romains"
-        if not romains_vivants:
-            return "Parthes"
+        chateau = self.battlefield.castle
+        if chateau is not None and not chateau.is_alive:
+            return "romain"
+        if self.nb_trebuchets_depart > 0 and not any(
+                isinstance(u, Trebuchet) and u.is_alive for u in self.battlefield.unites):
+            return "parthe"
+        if self.temps >= DUREE_MAX:
+            return "nul"
         return None
-
-    
-    """def partie_terminee(self): 
-        romains_vivants = [ u for u in self.battlefield.get_units_by_team("romain") if u.is_alive]
-        parthes_vivants = [ u for u in self.battlefield.get_units_by_team("parthe") if u.is_alive]
-        if not parthes_vivants:
-            return "Romains"
-        if not romains_vivants:
-            return "Parthes"
-        return None""" # A revoir dans verifier_victoire()
