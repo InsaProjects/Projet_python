@@ -36,3 +36,4 @@ class nextIA:
         return ordres
    def nextennemi(self, unite, ennemis):
         return min(ennemis, key=unite.distance)
+    def ordres_contre(self, unite, cible):
