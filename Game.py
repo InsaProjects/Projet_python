@@ -1,7 +1,7 @@
 from time import perf_counter
 import Arbitre
 from Battlefield import Battlefield
-from SimpleIA import MajorBedlam
+from SimpleIA import nextIA
 from placement import creer_carrhae
 
 class IAChronometree:
@@ -35,10 +35,10 @@ def Carrhae(
     battlefield = Battlefield()
     creer_carrhae(battlefield, n_legionaires, n_trebuchets, n_cataphracts, n_Archers, roman_start_positions)
     ia_r = IAChronometree(
-        roman_ai if roman_ai is not None else MajorBedlam("romain")
+        roman_ai if roman_ai is not None else nextIA("romain")
     )
     ia_p = IAChronometree(
-        parthian_ai if parthian_ai is not None else MajorBedlam("parthe")
+        parthian_ai if parthian_ai is not None else nextIA("parthe")
     )
     arbitre = Arbitre.Arbitre(battlefield, ia_r, ia_p)
     

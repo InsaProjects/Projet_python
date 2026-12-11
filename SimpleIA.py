@@ -1,17 +1,17 @@
 """Généraux de référence. Interface attendue par l'arbitre : decider(unites_vivantes) -> liste d'ordres."""
-
+import random
 
 def _est_batiment(u):
     return getattr(u, "est_batiment", False)
 
-    def jouer_tour(self , arbitre):
-        mes_unites = [ u for u in arbitre.battlefield.get_units_by_team(self.mon_equipe) if u.is_alive]
-        if not mes_unites:
-            return
-        directions = [(0,1) , (0 ,-1) , (1,0) , (0,-1) , (1,1) ]
-        dx , dy = random.choice(directions)
-        for unite in mes_unites:
-            arbitre.deplacer_unite(unite , dx , dy)
+def jouer_tour(self , arbitre):
+    mes_unites = [ u for u in arbitre.battlefield.get_units_by_team(self.mon_equipe) if u.is_alive]
+    if not mes_unites:
+        return
+    directions = [(0,1) , (0 ,-1) , (1,0) , (0,-1) , (1,1) ]
+    dx , dy = random.choice(directions)
+    for unite in mes_unites:
+        arbitre.deplacer_unite(unite , dx , dy)
 
 # Attaque l'enemi le plus proche
 class nextIA:
