@@ -1,5 +1,6 @@
 from Unite import Unite
 
+
 class UniteCataphract(Unite):
     def __init__(self, uid: int, x: float, y: float):
         super().__init__(
@@ -20,6 +21,12 @@ class UniteCataphract(Unite):
             attack_duration=1.36,
         )
         self.trample_damage_zone = 0.5
+
+    def appliquer_attaque(self, cible):  # appelée à la fin de l'animation d'attaque
+        super().appliquer_attaque(cible)  # la cible principale
+        if self.battlefield is not None:
+            autres = [u for u in self.battlefield.get_alive_units() if u is not cible and u.team != self.team]
+            self.trample_attack(autres)  # les ennemis autour
 
     def trample_attack(self, cibles_alentour: list):
         if not self.is_alive or self.cooldown > 0:
