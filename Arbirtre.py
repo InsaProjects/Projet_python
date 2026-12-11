@@ -13,7 +13,6 @@ class Arbirtre:
         self.nb_trebuchets_depart = sum(isinstance(u, Trebuchet) for u in battlefield.unites)
 
 
-
     def update(self, dt): # Méthode principale: fait un tour du jeu et renvoie la cond de victoire self.resultat
         if self.resultat is not None:
             return self.resultat

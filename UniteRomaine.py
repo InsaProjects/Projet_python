@@ -99,7 +99,6 @@ class Trebuchet(Unite):
     def peut_attaquer(self, cible) -> bool:
         return self.est_depaquete and not self.en_transition() and super().peut_attaquer(cible)
 
-
     def appliquer_attaque(self, cible):
         est_batiment = getattr(cible, "est_batiment", False)
         precision = self.precision_chateau if est_batiment else self.precision_unites
