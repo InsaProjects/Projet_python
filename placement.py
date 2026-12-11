@@ -30,7 +30,6 @@ def placer_en_grille(battlefield, classe, nombre, centre_x, centre_y, espacement
         rayon_recherche += 1
     return uid
 
-
 def placer_armees(battlefield, n_legionnaires, n_trebuchets, n_cataphracts, n_archers, roman_start_position="W"):
     rx, ry = COINS[roman_start_position]
     cx, cy = battlefield.centre
@@ -47,7 +46,7 @@ def placer_armees(battlefield, n_legionnaires, n_trebuchets, n_cataphracts, n_ar
     uid = placer_en_grille(battlefield, UniteCataphract, n_cataphracts, px + 4 * vy, py - 4 * vx, 1.0, uid)
     uid = placer_en_grille(battlefield, UniteArchers, n_archers, px - 4 * vy, py + 4 * vx, 1.0, uid)
 
-def creer_carrhae(battlefield, n_legionnaires=60, n_trebuchets=3, n_cataphracts=20, n_archers=20, roman_start_position="W"):
+def creer_carrhae(battlefield, n_legionnaires, n_trebuchets, n_cataphracts, n_archers, roman_start_position):
     placer_armees(battlefield, n_legionnaires, n_trebuchets, n_cataphracts, n_archers, roman_start_position)
     uid = max(u.uid for u in battlefield.unites) + 1
     battlefield.castle = Chateau(uid, *battlefield.centre)

@@ -2,7 +2,7 @@ from UniteRomaine import Legionnaire, Trebuchet, mettre_a_jour_shield_wall
 
 DUREE_MAX = 600
 
-class Arbirtre:
+class Arbitre:
     def __init__(self,battlefield, ia_romaine, ia_parthe):
         self.battlefield = battlefield
         self.ia_romaine = ia_romaine
