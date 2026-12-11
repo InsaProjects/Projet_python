@@ -89,8 +89,7 @@ class Stats:
         return sum(1 for x in self.s.get(nom, ()) if x > seuil)
 
 
-class IAChronometree:
-    """Enveloppe une IA pour mesurer le temps passe dans decider() (sans la modifier)."""
+"""class IAChronometree:
 
     def __init__(self, ia):
         self.ia = ia
@@ -100,7 +99,7 @@ class IAChronometree:
         t = perf_counter()
         ordres = self.ia.decider(unites)
         self.cumul_ms += (perf_counter() - t) * 1000
-        return ordres
+        return ordres"""
 
 
 # --- Sprites dessines en code (taille moyenne) ------------------------------------------------
