@@ -1,4 +1,5 @@
 from UniteRomaine import Legionnaire, Trebuchet, mettre_a_jour_shield_wall
+import UniteRomaine
 
 DUREE_MAX = 600
 
@@ -32,6 +33,11 @@ class Arbitre:
 
 
         #Processus de update et deplacement des unites
+        # Capacités spéciales
+        legionnaires = [u for u in self.battlefield.get_alive_units() if isinstance(u, UniteRomaine.Legionnaire)]
+        UniteRomaine.mettre_a_jour_shield_wall(legionnaires)
+        
+        # Processus de update et deplacement des unites
         for u in self.battlefield.get_alive_units():
             deplacement = u.update(dt)
             
@@ -43,7 +49,7 @@ class Arbitre:
                     u.x, u.y = u.destination
                     u.destination = None
 
-        mettre_a_jour_shield_wall([u for u in self.battlefield.get_alive_units() if isinstance(u, Legionnaire)])
+        UniteRomaine.mettre_a_jour_shield_wall([u for u in self.battlefield.get_alive_units() if isinstance(u, UniteRomaine.Legionnaire)])
         self.tour += 1 #Compte le nb de tours complets
         self.resultat = self.verifier_victoire()
         return self.resultat
