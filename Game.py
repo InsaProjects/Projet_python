@@ -1,69 +1,66 @@
-import pygame
-import UniteRomaine
-import UniteParthes
-import Unite
-import time
-import sys
+import Affichage_temp
+from time import perf_counter
+import Arbitre
+from Battlefield import Battlefield
+from SimpleIA import MajorBedlam
+from placement import creer_carrhae
 
 
 def Carrhae(
-        roman_ai,
-        parthian_ai,
-        n_legionaires = 10,
-        n_cataphracts= 10,
+        n_legionaires = 60,
+        n_cataphracts= 20,
         n_trebuchets = 3,
-        n_Archers = 10,
+        n_Archers = 20,
         roman_start_positions = "W",
-        map_size=(120,120),
         headless = False,
         speed = 1,
 ):
-    headless = False
-    if not headless:
-        pygame.init()
-        screen = pygame.display.set_mode((1280, 720))
-        pygame.display.set_caption("Projet Python 3a AOE")
-        clock = pygame.time.Clock()
-
-    partie_en_cour = True
-    #Création d'une tuile de 64x32 choix standard en vue iso
-
-    while partie_en_cour:
-        if not headless: #fermeture du jeu en mode non headless
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    game = False
-
-
-
-
-        screen.fill("black")
-        pygame.display.flip()
-
-        clock.tick(100)
-    pygame.quit()
-
-    """def ajouter_unite(self,unite: Unite, team: str, x: int, y: int) :
-            
-                if team == "romain" :
-                    if type == "legionnaire" :
-                        unite = UniteRomaine.Legionnaire(uid=self.id_counter, x=x, y=y)
-                        self.id_counter += 1
-                    elif type == "trebuchet" :
-                        unite = UniteRomaine.Trebuchet(uid=self.id_counter, x=x, y=y)
-                        self.id_counter += 1
-                    else :
-                        raise ValueError("Type d'unité romaine inconnu")
-                elif team == "parthes" :
-                    if type == "archer" :
-                        unite = UniteParthes.UniteArchers(uid=self.id_counter, x=x, y=y)
-                        self.id_counter += 1
-                    elif type == "cataphract" :
-                        unite = UniteParthes.UniteCataphract(uid=self.id_counter, x=x, y=y)
-                        self.id_counter += 1
-                    else :
-                        raise ValueError("Type d'unité parthe inconnu")
-                else :
-                    raise ValueError("Équipe inconnue")
+    battlefield = Battlefield()
+    creer_carrhae(battlefield, n_legionaires, n_trebuchets, n_cataphracts, n_Archers, roman_start_positions)
+    ia_r, ia_p = MajorBedlam("romain"), MajorBedlam("parthe")
+    arbitre = Arbitre.Arbitre(battlefield, ia_r, ia_p)
     
-                self.unites.append(unite)"""
+    if headless:
+        # Simulation sans affichage, sans attente réelle
+        dt = 0.1
+        while arbitre.resultat is None:
+            arbitre.update(dt)
+
+    else:
+        # Import uniquement si l'affichage est demandé
+        from Affichage_temp import main as afficher
+        afficher(battlefield, arbitre, speed=speed)
+
+    # Données retournées par le scénario
+    return {
+        "resultat": arbitre.resultat,
+        "temps": arbitre.temps,
+        "tours": arbitre.tour,
+        "unites": [
+            {
+                "uid": u.uid,
+                "type": type(u).__name__,
+                "equipe": u.team,
+                "hp": u.hp,
+                "vivant": u.is_alive,
+                "x": u.x,
+                "y": u.y,
+            }
+            for u in battlefield.unites
+        ],
+        "temps_ia_ms": {
+            "romains": ia_r.total_ms,
+            "parthes": ia_p.total_ms,
+        },
+    }
+
+
+# Compatibilité avec un éventuel appel à main()
+main = Carrhae
+
+
+if __name__ == "__main__":
+    Carrhae()
+    
+
+        

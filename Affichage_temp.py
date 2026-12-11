@@ -16,10 +16,6 @@ from time import perf_counter
 
 import pygame
 
-from Arbirtre import Arbirtre
-from Battlefield import Battlefield
-from placement import creer_carrhae
-from SimpleIA import MajorBedlam
 
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
 
@@ -477,8 +473,15 @@ AIDE = ("ZQSD/fleches/glisser : deplacer   Molette : zoom   Clic minimap : aller
 
 
 # --- Boucle principale ------------------------------------------------------------------------
-def main(max_images=None):
+def main(battlefield, arbitre, speed=1, max_images=None):
     pygame.init()
+
+    global NB_TUILES
+    if battlefield.largeur != battlefield.hauteur:
+        raise ValueError("La carte doit etre carre (largeur = hauteur).")
+    NB_TUILES = battlefield.largeur
+    ia_r, ia_p = arbitre.ia_romaine, arbitre.ia_parthe
+
     ecran = pygame.display.set_mode((LARGEUR, HAUTEUR))
     pygame.display.set_caption("Affichage temporaire - Carrhae (iso)")
     police = pygame.font.SysFont("consolas", 15)
@@ -486,12 +489,12 @@ def main(max_images=None):
 
     decor, sprites, suivi, cam, stats = Decor(), Sprites(), Suivi(), Camera(), Stats()
 
-    battlefield = Battlefield()
-    creer_carrhae(battlefield)
-    ia_r, ia_p = IAChronometree(MajorBedlam("romain")), IAChronometree(MajorBedlam("parthe"))
-    arbitre = Arbirtre(battlefield, ia_r, ia_p)
+    indice_vitesse = min(
+        range(len(VITESSES)),
+        key=lambda i: abs(VITESSES[i] - speed)
+    )
+    pause, a_simuler = False, 0.0
 
-    indice_vitesse, pause, a_simuler = 1, False, 0.0
     afficher_stats, afficher_aide, glisse = True, True, False
     images, continuer = 0, True
     horloge.tick(60)
@@ -610,7 +613,3 @@ def main(max_images=None):
             break
     pygame.quit()
     return arbitre
-
-
-if __name__ == "__main__":
-    main()
