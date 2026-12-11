@@ -4,36 +4,32 @@
 def _est_batiment(u):
     return getattr(u, "est_batiment", False)
 
+    def jouer_tour(self , arbitre):
+        mes_unites = [ u for u in arbitre.battlefield.get_units_by_team(self.mon_equipe) if u.is_alive]
+        if not mes_unites:
+            return
+        directions = [(0,1) , (0 ,-1) , (1,0) , (0,-1) , (1,1) ]
+        dx , dy = random.choice(directions)
+        for unite in mes_unites:
+            arbitre.deplacer_unite(unite , dx , dy)
 
-def _plus_proche(unite, cibles):
-    return min(cibles, key=unite.distance_bord, default=None)
+# Attaque l'enemi le plus proche
+class nextIA:
+    def __init__(self, mon_equipe):
+        self.mon_equipe = mon_equipe
 
-
-class MajorBedlam:
-    def __init__(self, team):
-        self.team = team
-
-    def decider(self, unites):
-        mes_unites = [u for u in unites if u.team == self.team and not _est_batiment(u)]
-        ennemis = [u for u in unites if u.team != self.team]
-        mobiles = [e for e in ennemis if not _est_batiment(e)]
-        batiments = [e for e in ennemis if _est_batiment(e)]
+    def decider(self , unites_vivantes):
+        mes_unites = [u for u in unites_vivantes if u.team == self.mon_equipe]
+        ennemis = [u for u in unites_vivantes if u.team != self.mon_equipe]
         ordres = []
-        for u in mes_unites:
-            if u.is_attacking:
-                continue
-            est_trebuchet = hasattr(u, "deplier")
-            cible = _plus_proche(u, batiments) if est_trebuchet and batiments else _plus_proche(u, mobiles)
-            if cible is None:
-                continue
-            ordres += self._ordres_vers(u, cible, est_trebuchet)
-        return ordres
+        if not ennemis:
+            return ordres
 
-    @staticmethod
-    def _ordres_vers(u, cible, est_trebuchet):
-        if u.est_a_portee(cible):
-            if est_trebuchet and not u.est_depaquete:
-                return [] if u.en_transition() else [{"type": "deploy", "unit_id": u.uid}]
-            return [{"type": "stop", "unit_id": u.uid},
-                    {"type": "attack", "unit_id": u.uid, "target_id": cible.uid}]
-        return [{"type": "move", "unit_id": u.uid, "destination": (cible.x, cible.y)}]
+        for unite in mes_unites:
+            if unite.is_attacking:
+                continue
+            cible = self.nextennemi(unite, ennemis)
+            ordres.extend(self.ordres_contre(unite, cible))
+        return ordres
+    def nextennemi(self, unite, ennemis):
+        return min(ennemis, key=unite.distance)
