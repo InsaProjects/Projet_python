@@ -1,40 +1,26 @@
-class Chateau:
-    def __init__(
-        self,
-        x,
-        y,
-        hp,
-        max_hp,
-        attack,
-        attack_type,
-        reload_time,
-        range
-    ):
-        self.x = x
-        self.y = y
-        self.hp = hp
-        self.max_hp = max_hp
-        self.attack = attack
-        self.attack_type = attack_type
-        self.reload_time = reload_time
-        self.range = range
+from Unite import Unite
 
-        self.is_alive = True
-        self.cooldown = 0.0
-        self.targets = []    
+class Chateau(Unite):
+    est_batiment = True
+    def __init__(self, uid, x, y):
+        super().__init__(
+            uid = uid,
+            team = "parthe",
+            x = x,
+            y = y,
+            hp = 10000,
+            max_hp = 10000,
+            attack=15,
+            attack_type="piercing",
+            reload_time=2.0,
+            melee_armor=0,
+            piercing_armor=13,
+            range=11,
+            speed=0.0,
+            radius=2.0,
+            attack_duration=1.0,  
+        )
 
-    def take_damage(self, damage):
-        if not self.is_alive:
-            return False
-        else:
-            self.hp = max(0, self.hp - damage)
-            if self.hp <= 0:
-                self.is_alive = False
-            return True
-
-    def update(self, dt):
-        self.cooldown -= dt
-        pass
-
-    def est_detruit(self):
-        pass
+    def appliquer_attaque(self, cible):  # salve de 5 flèches
+        for _ in range(5):
+            cible.take_damage(self.attack, self.attack_type_en_cours, self.bonus_en_cours)

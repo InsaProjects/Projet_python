@@ -11,11 +11,9 @@ class Battlefield :
         self.centre = (self.largeur / 2, self.hauteur / 2)  # chateau au centre (60, 60)
         self.demi_zone_interdite = 3  # chateau 4x4 (demi-cote 2) + 1 case de falaise
 
-
     def ajouter_unite(self,unite: Unite) :
         self.unites.append(unite)
         unite.battlefield = self  # l'unite connait le champ de bataille (utile pour le trample)
-
 
     def supprimer_unite(self, uid: int) :
         for u in self.unites :
@@ -23,10 +21,8 @@ class Battlefield :
                 self.unites.remove(u)
                 break
 
-
     def get_alive_units(self):
         return [u for u in self.unites if u.is_alive]
-
 
     def get_units_by_team(self, team: str):
         return [u for u in self.unites if u.team == team and u.is_alive]
@@ -59,10 +55,8 @@ class Battlefield :
                 return False
         return True
 
-
     def get_unite(self, uid):
         return next((u for u in self.unites if u.uid == uid),None)
-
 
     def deplacer_unite(self, unite, dx, dy) -> bool:  # deplace l'unite si possible, sinon essaie de glisser
         for essai_dx, essai_dy in ((dx, dy), (dx, 0), (0, dy)):
